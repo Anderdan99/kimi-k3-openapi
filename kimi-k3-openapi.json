@@ -2,13 +2,13 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Kimi K3 API",
-    "description": "OpenAI-compatible chat completions integration for Moonshot AI Kimi K3.",
-    "version": "1.0.0"
+    "description": "OpenAI-compatible chat completions integration for Kimi K3 through the Kimi Code API.",
+    "version": "1.1.0"
   },
   "servers": [
     {
-      "url": "https://api.moonshot.ai/v1",
-      "description": "Moonshot AI international API"
+      "url": "https://api.kimi.com/coding/v1",
+      "description": "Kimi Code OpenAI-compatible API"
     }
   ],
   "components": {
@@ -65,16 +65,21 @@
       "ChatCompletionRequest": {
         "type": "object",
         "required": [
+          "model",
           "messages"
         ],
         "properties": {
           "model": {
             "type": "string",
-            "default": "kimi-k3",
-            "example": "kimi-k3"
+            "enum": [
+              "k3"
+            ],
+            "default": "k3",
+            "example": "k3"
           },
           "messages": {
             "type": "array",
+            "minItems": 1,
             "items": {
               "$ref": "#/components/schemas/Message"
             }
@@ -133,7 +138,7 @@
       "post": {
         "operationId": "createKimiK3ChatCompletion",
         "summary": "Create a Kimi K3 chat completion",
-        "description": "Creates a chat completion using the Kimi K3 model.",
+        "description": "Creates a chat completion using the Kimi Code K3 model.",
         "security": [
           {
             "bearerAuth": []
@@ -147,7 +152,7 @@
                 "$ref": "#/components/schemas/ChatCompletionRequest"
               },
               "example": {
-                "model": "kimi-k3",
+                "model": "k3",
                 "reasoning_effort": "max",
                 "messages": [
                   {
@@ -176,7 +181,7 @@
             "description": "Invalid request"
           },
           "401": {
-            "description": "Invalid or missing API key"
+            "description": "Invalid API key or unavailable K3 subscription access"
           },
           "429": {
             "description": "Rate limit exceeded"
